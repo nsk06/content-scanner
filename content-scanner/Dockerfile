@@ -5,7 +5,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN addgroup --system scanner && adduser --system --ingroup scanner scanner
+RUN addgroup --system --gid 10001 scanner && \
+    adduser --system --uid 10001 --ingroup scanner scanner
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
@@ -13,7 +14,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 COPY app ./app
 
-USER scanner
+USER 10001:10001
 
 EXPOSE 8000
 
